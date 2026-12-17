@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mengenal Persamaan Kuadrat — Matematika SMP Kelas 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredericka+the+Great&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#183428; --bg2:#11261d;
+  --chalk:#f8fafc; --ca:#7dd3fc; --cb:#fda4af; --cc:#fde047; --mint:#86efac; --red:#fca5a5;
+  --wood:#7a5233; --wood-light:#b9855c; --wood-dark:#4d3220;
+  --panel:rgba(255,255,255,.045); --line:rgba(248,250,252,.22);
+  --f-display:'Fredericka the Great', 'Caveat', cursive;
+  --f-hand:'Caveat', cursive;
+  --f-chalk:'Patrick Hand', 'Caveat', cursive;
+  --f-body:'Plus Jakarta Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--chalk); font-family:var(--f-body); line-height:1.65;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.055), transparent 45%),
+    radial-gradient(ellipse at 88% 30%, rgba(255,255,255,.04), transparent 42%),
+    linear-gradient(155deg, var(--bg1), var(--bg2) 55%, #0c1d15);
+  background-attachment:fixed;
+  min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.22; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body::after{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    repeating-linear-gradient(97deg, transparent 0 140px, rgba(255,255,255,.013) 140px 141px),
+    radial-gradient(ellipse 55% 18% at 30% 40%, rgba(255,255,255,.045), transparent 70%),
+    radial-gradient(ellipse 40% 15% at 75% 72%, rgba(255,255,255,.035), transparent 70%);
+}
+main, header, footer{position:relative; z-index:1}
+section{scroll-margin-top:86px; padding:58px 20px; max-width:1080px; margin:0 auto}
+.section-head{margin-bottom:26px}
+.kicker{display:inline-block; font-family:var(--f-chalk); letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--mint); opacity:.9}
+h1,h2,h3{font-family:var(--f-display); font-weight:400; letter-spacing:.5px; line-height:1.2; margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.lead{font-family:var(--f-chalk); font-size:1.12rem; opacity:.93}
+.sub{font-size:.95rem; opacity:.8}
+p{margin:.5rem 0}
+mark.chalk{background:none; color:inherit; padding:0}
+.cap-a{color:var(--ca)} .cap-b{color:var(--cb)} .cap-c{color:var(--cc)} .cap-m{color:var(--mint)} .cap-w{color:var(--chalk)}
+.chalk-hr{position:relative; height:14px; margin:10px 0 4px; max-width:340px}
+.chalk-hr svg{width:100%; height:100%; overflow:visible}
+.chalk-hr path{fill:none; stroke:var(--mint); stroke-width:3; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.2s ease .2s}
+.drawn .chalk-hr path{stroke-dashoffset:0}
+.btn{
+  font-family:var(--f-chalk); font-size:1.05rem; color:var(--chalk); cursor:pointer;
+  background:rgba(255,255,255,.07); border:2px solid rgba(248,250,252,.6);
+  border-radius:12px 18px 14px 16px; padding:.62rem 1.25rem; position:relative;
+  box-shadow:2px 3px 0 rgba(0,0,0,.28), inset 0 0 12px rgba(255,255,255,.04);
+  transition:transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.btn:hover{background:rgba(255,255,255,.14); transform:translateY(-2px) rotate(-.4deg)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:2px dashed var(--cc); outline-offset:4px}
+.btn.primary{border-color:var(--cc); color:var(--cc); font-size:1.2rem; padding:.75rem 1.7rem}
+.btn.mint{border-color:var(--mint); color:var(--mint)}
+.btn.ghost{border-color:rgba(248,250,252,.35); font-size:.95rem}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none}
+.card{
+  background:var(--panel); border:1.5px solid var(--line); border-radius:14px 20px 16px 18px;
+  padding:22px; box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+/* particles */
+.dust{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.dust i{position:absolute; bottom:-10px; width:3px; height:3px; border-radius:50%; background:rgba(248,250,252,.6); filter:blur(.5px); animation:floatUp linear infinite}
+@keyframes floatUp{
+  0%{transform:translate3d(0,0,0); opacity:0}
+  12%{opacity:.55}
+  85%{opacity:.35}
+  100%{transform:translate3d(var(--dx,20px), -110vh, 0); opacity:0}
+}
+.spark{position:fixed; pointer-events:none; z-index:99; border-radius:50%; background:#e8ffe9; box-shadow:0 0 6px rgba(134,239,172,.8); animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{
+  0%{transform:translate(0,0) scale(1); opacity:1}
+  100%{transform:translate(var(--tx),var(--ty)) scale(.3); opacity:0}
+}
+.reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+/* ---------- sticky chalk tray nav ---------- */
+.topbar{
+  position:sticky; top:0; z-index:60;
+  background:linear-gradient(180deg, rgba(36,64,51,.97), rgba(20,40,31,.97));
+  border-bottom:4px solid var(--wood);
+  box-shadow:0 3px 0 var(--wood-dark), 0 8px 18px rgba(0,0,0,.35);
+  backdrop-filter:blur(6px);
+}
+.topbar-inner{max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:10px; padding:8px 14px}
+.brand{font-family:var(--f-display); font-size:1rem; white-space:nowrap; color:var(--cc); display:flex; align-items:center; gap:8px}
+.brand .chalk-stick{width:22px; height:5px; border-radius:3px; background:var(--ca); box-shadow:0 6px 0 var(--cb), 12px 6px 0 var(--cc); transform:rotate(-8deg)}
+.navlinks{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  font-family:var(--f-chalk); color:var(--chalk); text-decoration:none; font-size:.97rem;
+  padding:5px 11px; border-radius:8px 12px 9px 11px; white-space:nowrap; opacity:.82;
+  transition:background .2s, color .2s, opacity .2s;
+}
+.navlinks a:hover{opacity:1; background:rgba(255,255,255,.09)}
+.navlinks a.active{color:var(--cc); background:rgba(253,224,71,.1); opacity:1; box-shadow:inset 0 -2px 0 rgba(253,224,71,.55)}
+.tray-erase{width:34px; height:14px; border-radius:3px; background:linear-gradient(180deg,#e7dccb,#b9a78d); box-shadow:0 2px 4px rgba(0,0,0,.4); flex:none; transform:rotate(-4deg)}
+/* ---------- hero ---------- */
+#hero{padding-top:34px; padding-bottom:34px; position:relative}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:30px; align-items:center}
+.ribbon{
+  display:inline-block; font-family:var(--f-chalk); font-size:.88rem; letter-spacing:.08em;
+  border:1.5px dashed rgba(248,250,252,.6); padding:4px 14px; border-radius:4px 12px 6px 14px;
+  transform:rotate(-1.2deg); color:var(--mint); background:rgba(134,239,172,.07); margin-bottom:12px;
+}
+.hero-title{font-size:clamp(2rem,4.6vw,3.5rem); text-shadow:0 0 14px rgba(248,250,252,.18)}
+.hero-title .title-underline{display:block; height:16px; margin-top:2px; max-width:420px}
+.hero-title .title-underline svg{display:block; width:100%; height:100%; overflow:visible}
+.hero-title .title-underline path{fill:none; stroke:var(--cc); stroke-width:4; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.8s ease .5s}
+#hero.drawn .title-underline path{stroke-dashoffset:0}
+.hero-desc{font-family:var(--f-chalk); font-size:1.13rem; margin:14px 0 18px; opacity:.92; max-width:46ch}
+.hero-cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.hero-byline{
+  margin-top:14px; font-family:var(--f-chalk); font-size:.93rem;
+  color:rgba(248,250,252,.78); display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.hero-byline .by-dot{color:var(--mint); font-size:.8rem}
+.hero-byline a{
+  color:var(--chalk); text-decoration:none;
+  border-bottom:1.5px dashed rgba(253,224,71,.48);
+  transition:color .2s, border-color .2s;
+}
+.hero-byline a:hover{color:var(--cc); border-bottom-color:var(--cc)}
+.hero-sketch svg{width:100%; height:auto; overflow:visible}
+.sketch .draw{stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.7s ease}
+.sketch.drawn .draw{stroke-dashoffset:0}
+.sketch .fade{opacity:0; transition:opacity .9s ease}
+.sketch.drawn .fade{opacity:1}
+.sketch text{font-family:var(--f-hand); fill:var(--chalk)}
+.icon-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px}
+.icon-card{
+  background:var(--panel); border:1.5px solid var(--line); border-radius:12px 16px 13px 17px;
+  padding:12px 12px 10px; text-align:center; transition:transform .25s ease, border-color .25s;
+}
+.icon-card:hover{transform:translateY(-4px) rotate(-.5deg); border-color:rgba(253,224,71,.55)}
+.icon-card svg{width:100%; height:88px; display:block; margin-bottom:4px}
+.icon-card .lbl{font-family:var(--f-chalk); font-size:.92rem; opacity:.9}
+.icon-card .cap-ico{stroke:var(--ca); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.parabola-dash{stroke:var(--cc); stroke-dasharray:5 6; fill:none; stroke-width:2}
+.chalk-tray{height:14px; border-radius:0 0 6px 6px; background:linear-gradient(180deg,var(--wood-light),var(--wood)); border-bottom:3px solid var(--wood-dark); margin:26px auto 0; max-width:1040px; position:relative; box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.chalk-tray::before, .chalk-tray::after{content:''; position:absolute; top:-8px; height:6px; border-radius:3px}
+.chalk-tray::before{left:8%; width:42px; background:var(--cc); transform:rotate(-2deg); box-shadow:0 0 6px rgba(253,224,71,.35)}
+.chalk-tray::after{right:10%; width:34px; background:var(--cb); transform:rotate(1.5deg)}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr; gap:10px}
+  .hero-sketch{order:-1; max-width:460px; margin:0 auto}
+  .icon-row{grid-template-columns:1fr; gap:10px}
+  .icon-card{display:flex; align-items:center; gap:12px; text-align:left}
+  .icon-card svg{width:120px; height:60px; margin:0; flex:none}
+}
+/* ---------- objectives checklist ---------- */
+.goal-top{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+.goal-progress{font-family:var(--f-chalk); color:var(--cc); font-size:1rem; border:1.5px dashed rgba(253,224,71,.5); padding:2px 12px; border-radius:8px 12px 9px 11px}
+.goal-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.goal-item{display:flex; gap:14px; align-items:flex-start; padding:12px 16px; border-radius:12px 16px 13px 15px; background:var(--panel); border:1.5px solid var(--line); cursor:pointer; transition:background .2s, border-color .2s, transform .2s; user-select:none}
+.goal-item:hover{background:rgba(255,255,255,.085); transform:translateX(3px)}
+.goal-item.done{border-color:rgba(134,239,172,.5)}
+.goal-item.done .goal-text{opacity:.72}
+.goal-box{flex:none; width:30px; height:30px; margin-top:1px}
+.goal-box rect{fill:none; stroke:rgba(248,250,252,.75); stroke-width:2.2; stroke-linejoin:round}
+.goal-box .check{fill:none; stroke:var(--mint); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .5s ease .05s; filter:drop-shadow(0 0 4px rgba(134,239,172,.5))}
+.goal-item.done .goal-box .check{stroke-dashoffset:0}
+.goal-text{font-family:var(--f-chalk); font-size:1.08rem; line-height:1.45}
+.goal-num{font-family:var(--f-hand); color:var(--ca); margin-right:6px}
+/* ---------- video projector ---------- */
+.projector-wrap{display:flex; flex-direction:column; align-items:center}
+.projector{width:100%; max-width:820px; position:relative}
+.projector-top{width:88%; margin:0 auto; height:14px; border-radius:6px; background:linear-gradient(180deg,#3c4a44,#222e29); box-shadow:0 2px 6px rgba(0,0,0,.5); position:relative}
+.projector-top::before{content:''; position:absolute; top:-12px; left:50%; transform:translateX(-50%); width:56px; height:14px; background:linear-gradient(180deg,#52605a,#2e3a35); border-radius:8px 8px 3px 3px}
+.projector-screen{
+  border:5px solid #d9d4c5; border-top:none; border-radius:0 0 10px 10px;
+  background:radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.06), transparent 60%), var(--bg2);
+  box-shadow:0 18px 36px rgba(0,0,0,.4), inset 0 0 40px rgba(0,0,0,.45);
+  aspect-ratio:16/9; position:relative; overflow:hidden;
+}
+.projector-screen iframe{width:100%; height:100%; border:0; display:block}
+.screen-poster{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:18px; cursor:pointer; background:repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 2px, transparent 2px 4px)}
+.screen-poster:hover .play-circle{transform:scale(1.08) rotate(-3deg); background:rgba(253,224,71,.14)}
+.play-circle{width:82px; height:82px; border-radius:50%; border:3px solid var(--chalk); display:grid; place-items:center; transition:transform .25s, background .25s; background:rgba(255,255,255,.05); box-shadow:0 0 18px rgba(248,250,252,.15)}
+.play-circle svg{width:30px; height:30px; margin-left:5px}
+.screen-poster .p-title{font-family:var(--f-display); font-size:1.35rem}
+.screen-poster .p-sub{font-family:var(--f-chalk); font-size:.95rem; opacity:.85; max-width:52ch}
+.projector-note{font-family:var(--f-chalk); text-align:center; max-width:64ch; margin:18px auto 0; font-size:1.05rem; opacity:.9}
+.video-credit{
+  max-width:820px; width:100%; margin:16px auto 0;
+  padding:14px 18px;
+  border:1.5px dashed rgba(248,250,252,.28);
+  border-radius:12px 16px 14px 18px;
+  background:rgba(255,255,255,.04);
+  font-family:var(--f-chalk); font-size:.94rem; line-height:1.55;
+  color:rgba(248,250,252,.88); text-align:left;
+  display:flex; gap:12px; align-items:flex-start;
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
+}
+.video-credit .vc-icon{
+  flex:none; width:26px; height:26px; border-radius:50%;
+  border:1.5px solid var(--cc); color:var(--cc);
+  display:grid; place-items:center;
+  font-family:var(--f-hand); font-size:1.15rem; font-weight:700;
+  margin-top:2px;
+}
+.video-credit strong{color:var(--cc); font-weight:400; letter-spacing:.02em}
+.video-credit a{
+  color:var(--ca); text-decoration:none;
+  border-bottom:1px dashed rgba(125,211,252,.55);
+  transition:color .2s, border-color .2s;
+  word-break:break-word;
+}
+.video-credit a:hover{color:var(--cc); border-bottom-color:var(--cc)}
+.video-credit .vc-src{display:inline-block; margin-top:4px; font-size:.88rem; opacity:.9}
+/* ---------- module layout ---------- */
+.module{margin-top:34px; position:relative}
+.module-head{display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; margin-bottom:6px}
+.module-num{font-family:var(--f-hand); font-size:1.05rem; color:var(--mint); border:1.5px solid rgba(134,239,172,.5); border-radius:50% 45% 52% 48%; width:38px; height:38px; display:grid; place-items:center; flex:none; transform:rotate(-4deg)}
+.module h3{font-family:var(--f-display); font-size:clamp(1.3rem,2.8vw,1.75rem)}
+.module-desc{font-family:var(--f-chalk); opacity:.88; margin-bottom:18px; max-width:70ch}
+/* formula display */
+.formula-board{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 12px; font-family:var(--f-hand); font-size:clamp(1.8rem,5vw,2.9rem); padding:20px 14px; border:2px solid rgba(248,250,252,.3); border-radius:14px 22px 16px 20px; position:relative; background:rgba(0,0,0,.12); box-shadow:inset 0 0 30px rgba(0,0,0,.25)}
+.term{position:relative; display:inline-flex; align-items:center; gap:2px; transition:opacity .5s}
+.term .ink{display:inline-flex; align-items:center; gap:2px}
+.term.x2 .ink{color:var(--ca)} .term.x1 .ink{color:var(--cb)} .term.c0 .ink{color:var(--cc)}
+.formula-board .eq{color:var(--chalk)}
+.term .wipe{position:absolute; inset:-12px -10px; border-radius:10px; opacity:0; pointer-events:none; filter:blur(4px);
+  background:linear-gradient(90deg, transparent, rgba(248,250,252,.55) 45%, rgba(248,250,252,.2) 60%, transparent)}
+.term.erasing .wipe{animation:wipeAcross .8s ease forwards}
+.term.erasing .ink{animation:inkFade .8s ease forwards}
+.term.erased{opacity:.16}
+.term.erased .ink{text-decoration:line-through; text-decoration-color:rgba(248,250,252,.4)}
+@keyframes wipeAcross{0%{opacity:0; transform:translateX(-18%)} 25%{opacity:1} 100%{opacity:0; transform:translateX(18%)}}
+@keyframes inkFade{0%{filter:blur(0)} 60%{opacity:.35; filter:blur(1.5px)} 100%{opacity:1; filter:blur(0)}}
+.coef-label{font-family:var(--f-chalk); font-size:.85rem; opacity:.85; display:block}
+/* lab layout */
+.lab-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch}
+.lab-left{display:flex; flex-direction:column; gap:16px}
+.legend-row{display:flex; gap:14px; flex-wrap:wrap; font-family:var(--f-chalk); font-size:.95rem}
+.legend-row span{display:inline-flex; align-items:center; gap:6px}
+.dot{width:11px; height:11px; border-radius:50%; display:inline-block}
+.slider-row{margin-bottom:14px}
+.slider-head{display:flex; justify-content:space-between; font-family:var(--f-chalk); font-size:1.05rem; margin-bottom:4px}
+.slider-head b{font-family:var(--f-hand); font-size:1.25rem}
+input[type=range].chalk-slider{ -webkit-appearance:none; appearance:none; width:100%; height:26px; background:transparent; cursor:pointer; margin:0}
+input[type=range].chalk-slider::-webkit-slider-runnable-track{height:8px; border-radius:6px; background:linear-gradient(90deg, rgba(248,250,252,.16), rgba(248,250,252,.08)); border:1.5px solid var(--slider-color, #f8fafc); box-shadow:inset 0 0 8px rgba(0,0,0,.4)}
+input[type=range].chalk-slider::-moz-range-track{height:8px; border-radius:6px; background:rgba(248,250,252,.12); border:1.5px solid var(--slider-color, #f8fafc)}
+input[type=range].chalk-slider::-webkit-slider-thumb{ -webkit-appearance:none; width:24px; height:24px; border-radius:50% 45% 52% 48%; background:var(--slider-color, #f8fafc); margin-top:-10px; border:2.5px solid var(--bg2); box-shadow:0 0 10px var(--slider-color, rgba(248,250,252,.5)); transition:transform .15s}
+input[type=range].chalk-slider::-moz-range-thumb{width:22px; height:22px; border-radius:50%; background:var(--slider-color, #f8fafc); border:2.5px solid var(--bg2); box-shadow:0 0 10px var(--slider-color, rgba(248,250,252,.5))}
+input[type=range].chalk-slider:hover::-webkit-slider-thumb{transform:scale(1.1)}
+.graph-wrap{position:relative; border:1.5px solid var(--line); border-radius:14px 18px 15px 17px; background:rgba(0,0,0,.14); padding:10px; display:flex; flex-direction:column; gap:8px; min-height:320px}
+.graph-wrap canvas{width:100%; height:280px; display:block; touch-action:none}
+.graph-readout{display:flex; justify-content:space-between; align-items:center; gap:10px; font-family:var(--f-chalk); font-size:.95rem; flex-wrap:wrap}
+.graph-status{color:var(--mint)}
+.graph-status.linear{color:var(--cc)}
+.note-yellow{
+  font-family:var(--f-chalk); color:#3a2f06; background:linear-gradient(160deg,#fef3a8,#f7dd63);
+  border-radius:4px 10px 6px 12px; padding:12px 16px; transform:rotate(-.8deg); margin-top:14px;
+  box-shadow:2px 4px 10px rgba(0,0,0,.3); position:relative; font-size:1rem; line-height:1.5;
+  display:none;
+}
+.note-yellow.show{display:block; animation:popNote .45s ease}
+.note-yellow::before{content:''; position:absolute; top:-9px; left:24px; width:64px; height:18px; background:rgba(255,255,255,.35); transform:rotate(-3deg); border-left:1px dashed rgba(0,0,0,.12); border-right:1px dashed rgba(0,0,0,.12)}
+@keyframes popNote{0%{opacity:0; transform:rotate(-4deg) scale(.9) translateY(6px)}100%{opacity:1; transform:rotate(-.8deg) scale(1)}}
+/* module 2 tabs */
+.example-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+.tab-btn{font-family:var(--f-hand); font-size:1.15rem; padding:6px 16px; border-radius:10px 14px 11px 13px; border:1.5px solid var(--line); background:rgba(255,255,255,.04); color:var(--chalk); cursor:pointer; transition:all .2s}
+.tab-btn:hover{border-color:rgba(248,250,252,.5)}
+.tab-btn.active{background:rgba(125,211,252,.12); border-color:var(--ca); color:var(--ca)}
+.eq-stage{position:relative; font-family:var(--f-hand); font-size:clamp(1.9rem,5vw,2.8rem); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2px; padding:28px 10px 14px; min-height:110px}
+.eq-stage .part{position:relative; display:inline-block; padding:0 4px; transition:color .3s}
+.eq-stage .part .ring{position:absolute; left:50%; top:50%; width:calc(100% + 16px); height:calc(100% + 22px); transform:translate(-50%,-50%); pointer-events:none; overflow:visible}
+.eq-stage .part .ring ellipse{fill:none; stroke-width:2.6; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:0}
+.eq-stage .part.mark-a .ring ellipse{stroke:var(--ca)} .eq-stage .part.mark-b .ring ellipse{stroke:var(--cb)} .eq-stage .part.mark-c .ring ellipse{stroke:var(--cc)}
+.eq-stage .part.hl .ring ellipse{stroke-dashoffset:0; opacity:1; transition:stroke-dashoffset .55s ease, opacity .2s}
+.abc-result{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px; font-family:var(--f-hand); font-size:1.4rem}
+.abc-chip{border:1.5px dashed rgba(248,250,252,.35); border-radius:10px 14px 11px 13px; padding:4px 14px; opacity:0; transform:translateY(6px); transition:all .35s ease}
+.abc-chip.show{opacity:1; transform:none}
+.abc-chip.a{color:var(--ca); border-color:rgba(125,211,252,.6)} .abc-chip.b{color:var(--cb); border-color:rgba(253,164,175,.6)} .abc-chip.c{color:var(--cc); border-color:rgba(253,224,71,.6)}
+.remember-note{display:flex; gap:14px; flex-wrap:wrap; margin-top:18px}
+.sticky{font-family:var(--f-chalk); color:#3a2f06; background:linear-gradient(160deg,#fef3a8,#f6dc62); padding:14px 18px; border-radius:3px 8px 5px 9px; transform:rotate(-1deg); box-shadow:2px 4px 10px rgba(0,0,0,.28); flex:1 1 240px; font-size:1rem; line-height:1.5; transition:transform .25s ease}
+.sticky:hover{transform:rotate(.6deg) scale(1.02)}
+.sticky b{font-family:var(--f-hand); font-size:1.15rem}
+/* module 3 flip cards */
+.flip-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.flip{perspective:1000px; height:220px; cursor:pointer; background:none; border:0; padding:0; font:inherit; color:inherit}
+.flip-inner{position:relative; width:100%; height:100%; transition:transform .6s cubic-bezier(.3,.9,.35,1.15); transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:14px 20px 15px 18px; border:2px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:14px; text-align:center}
+.flip-front{background:rgba(255,255,255,.05)}
+.flip-front .expr{font-family:var(--f-hand); font-size:1.7rem}
+.flip-front .flip-hint{font-family:var(--f-chalk); font-size:.85rem; opacity:.7}
+.flip-back{transform:rotateY(180deg); background:rgba(127,29,29,.28); border-color:rgba(252,165,165,.55); position:relative; overflow:hidden}
+.flip-back .cross{position:absolute; width:78%; height:70%; pointer-events:none; opacity:.55}
+.flip-back .cross line{stroke:var(--red); stroke-width:4; stroke-linecap:round}
+.flip-back .verdict{font-family:var(--f-display); color:var(--red); font-size:1.35rem; position:relative}
+.flip-back .reason{font-family:var(--f-chalk); font-size:.94rem; position:relative; line-height:1.4}
+.flip-back .back-expr{font-family:var(--f-hand); font-size:1.15rem; opacity:.9; position:relative}
+@media (max-width:800px){ .flip-grid{grid-template-columns:1fr; } .flip{height:180px} .lab-grid{grid-template-columns:1fr} }
+/* module 4 simulator */
+.sim-board{font-family:var(--f-hand); font-size:clamp(1.8rem,4.6vw,2.6rem); text-align:center; padding:24px 10px; border:2px dashed rgba(248,250,252,.25); border-radius:14px 20px 15px 18px; background:rgba(0,0,0,.12); min-height:110px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 6px}
+.sim-board .step-token{display:inline-block; transition:opacity .3s, transform .35s}
+.sim-board .new-x{color:var(--cc); display:inline-block; animation:popIn .4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popIn{0%{opacity:0; transform:scale(.4) rotate(-10deg)}100%{opacity:1; transform:scale(1) rotate(0)}}
+.sim-sub{font-family:var(--f-chalk); color:var(--cc); font-size:.9rem; display:block; margin-top:2px}
+.sim-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; align-items:center}
+.stamp{
+  display:none; margin-top:18px; align-items:center; gap:10px; font-family:var(--f-display); color:var(--mint);
+  border:4px double var(--mint); border-radius:10px; padding:8px 18px; transform:rotate(-4deg);
+  text-shadow:0 0 12px rgba(134,239,172,.35); font-size:1.2rem; width:fit-content;
+  animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) both;
+}
+.stamp.show{display:inline-flex}
+@keyframes stampIn{0%{opacity:0; transform:rotate(-12deg) scale(1.6)}100%{opacity:1; transform:rotate(-4deg) scale(1)}}
+/* accordion */
+.accordion{display:grid; gap:10px}
+.acc-item{border:1.5px solid var(--line); border-radius:12px 16px 13px 15px; background:var(--panel); overflow:hidden}
+.acc-btn{width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; background:none; border:0; color:var(--chalk); font-family:var(--f-hand); font-size:1.35rem; cursor:pointer}
+.acc-btn:hover{background:rgba(255,255,255,.05)}
+.acc-btn .chev{font-family:var(--f-chalk); font-size:1.1rem; transition:transform .3s; color:var(--mint)}
+.acc-item.open .acc-btn .chev{transform:rotate(180deg)}
+.acc-body{max-height:0; overflow:hidden; transition:max-height .45s ease}
+.acc-inner{padding:0 18px 16px; font-family:var(--f-chalk); font-size:1.02rem; line-height:1.6}
+.acc-inner .verdict-q{color:var(--mint)} .acc-inner .verdict-n{color:var(--red)}
+/* stepper */
+.stepper-board{min-height:250px; position:relative; background:rgba(0,0,0,.12); border:2px solid rgba(248,250,252,.25); border-radius:14px 20px 16px 18px; padding:22px 18px; display:flex; flex-direction:column; justify-content:center; gap:14px}
+.step-pane{display:none; font-family:var(--f-hand); font-size:clamp(1.5rem,4vw,2.2rem); line-height:1.5}
+.step-pane.active{display:block; animation:stepIn .5s ease both}
+@keyframes stepIn{0%{opacity:0; transform:translateY(10px)}100%{opacity:1; transform:none}}
+.step-pane .small-note{font-family:var(--f-chalk); font-size:1rem; opacity:.88; display:block; margin-top:6px}
+.step-pane svg{max-width:100%; height:auto; display:block; margin:0 auto}
+.step-equation{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap}
+.step-equation .term{display:inline-block}
+.step-arrow{position:absolute; left:0; top:0; pointer-events:none; overflow:visible}
+.step-arrow path{fill:none; stroke:var(--cc); stroke-width:2.5; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation:drawArrow .7s ease forwards}
+@keyframes drawArrow{to{stroke-dashoffset:0}}
+.fly-num{position:fixed; z-index:80; font-family:var(--f-hand); font-size:1.9rem; color:var(--cc); pointer-events:none; transition:transform .7s cubic-bezier(.4,.1,.3,1), opacity .7s}
+.step-controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px}
+.step-dots{display:flex; gap:8px; margin-left:auto}
+.step-dots button{width:13px; height:13px; border-radius:50%; border:1.5px solid rgba(248,250,252,.5); background:transparent; padding:0; cursor:pointer; transition:all .2s}
+.step-dots button.active{background:var(--cc); border-color:var(--cc); box-shadow:0 0 8px rgba(253,224,71,.5)}
+.step-dots button.done{background:rgba(134,239,172,.6); border-color:var(--mint)}
+/* exercise */
+.q-card{border:1.5px solid var(--line); border-radius:14px 20px 16px 18px; padding:20px; background:var(--panel); margin-bottom:18px}
+.q-title{font-family:var(--f-chalk); font-size:1.15rem; margin-bottom:12px; display:flex; gap:8px; align-items:baseline}
+.q-title .qnum{color:var(--cc); font-family:var(--f-hand); font-size:1.3rem}
+.choice-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px}
+.choice-btn{
+  font-family:var(--f-hand); font-size:1.3rem; text-align:left; padding:12px 16px; border-radius:12px 16px 13px 15px;
+  border:2px solid rgba(248,250,252,.28); background:rgba(255,255,255,.04); color:var(--chalk); cursor:pointer;
+  transition:all .2s; display:flex; align-items:center; gap:10px;
+}
+.choice-btn .tick{width:20px; height:20px; border-radius:50% 45% 52% 48%; border:2px solid rgba(248,250,252,.5); flex:none; transition:all .2s; display:grid; place-items:center; font-size:.8rem; font-family:var(--f-chalk)}
+.choice-btn:hover{border-color:rgba(248,250,252,.55); background:rgba(255,255,255,.08)}
+.choice-btn.selected{border-color:var(--ca); background:rgba(125,211,252,.1)}
+.choice-btn.selected .tick{background:var(--ca); border-color:var(--ca); color:#123027}
+.choice-btn.correct{border-color:var(--mint); background:rgba(134,239,172,.1)}
+.choice-btn.correct .tick{background:var(--mint); border-color:var(--mint); color:#123027}
+.choice-btn.wrong{border-color:var(--red); background:rgba(252,165,165,.09); animation:shakeX .4s}
+.choice-btn.wrong .tick{background:var(--red); border-color:var(--red); color:#3a0c0c}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px}
+.feedback{font-family:var(--f-chalk); font-size:1rem; margin-top:10px; min-height:1.4em}
+.feedback.ok{color:var(--mint)} .feedback.no{color:var(--red)}
+.hint-text,.solution-box{font-family:var(--f-chalk); font-size:.98rem; line-height:1.6; margin-top:10px; padding:10px 14px; border-left:3px solid var(--cc); background:rgba(253,224,71,.06); border-radius:0 10px 10px 0; display:none; white-space:pre-line}
+.hint-text.show,.solution-box.show{display:block; animation:stepIn .35s ease}
+.solution-box{border-left-color:var(--mint); background:rgba(134,239,172,.06)}
+.field-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin:10px 0; font-family:var(--f-chalk); font-size:1rem}
+.field-row label{display:flex; align-items:center; gap:6px}
+.field-row input[type=number], .field-row select{
+  font-family:var(--f-hand); font-size:1.12rem; background:rgba(0,0,0,.22); color:var(--chalk);
+  border:1.5px solid rgba(248,250,252,.35); border-radius:8px 12px 9px 11px; padding:5px 10px; min-width:64px;
+}
+.field-row input[type=number]{width:74px; text-align:center}
+.field-row select{max-width:100%; min-width:200px}
+.field-row input:focus, .field-row select:focus{outline:2px dashed var(--cc); outline-offset:2px}
+.field-row input.ok{border-color:var(--mint)} .field-row input.no{border-color:var(--red)}
+.subq{padding:12px 0; border-top:1px dashed rgba(248,250,252,.16)}
+.subq:first-of-type{border-top:none}
+.subq-expr{font-family:var(--f-hand); font-size:1.4rem; margin-bottom:4px}
+@media (max-width:640px){ .choice-grid{grid-template-columns:1fr} .step-dots{margin-left:0} }
+/* summary sticky notes */
+.notes-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:10px}
+.pin-note{
+  position:relative; font-family:var(--f-chalk); color:#233; padding:24px 20px 20px; border-radius:3px 6px 4px 7px;
+  box-shadow:3px 5px 14px rgba(0,0,0,.32); transition:transform .28s ease, box-shadow .28s ease; line-height:1.55;
+}
+.pin-note:nth-child(1){background:linear-gradient(160deg,#fef9c3,#f7e37a); transform:rotate(-1.4deg)}
+.pin-note:nth-child(2){background:linear-gradient(160deg,#cffafe,#8fd8ec); transform:rotate(1.1deg)}
+.pin-note:nth-child(3){background:linear-gradient(160deg,#fce7f3,#f5b6d3); transform:rotate(.6deg)}
+.pin-note:nth-child(4){background:linear-gradient(160deg,#dcfce7,#9fe6b8); transform:rotate(-.9deg)}
+.pin-note:hover{transform:rotate(0deg) translateY(-4px) scale(1.02); box-shadow:5px 10px 20px rgba(0,0,0,.4); z-index:2}
+.pin-note .pin{position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:20px; height:20px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, #d94f4f 45%, #7f1d1d); box-shadow:0 3px 5px rgba(0,0,0,.4)}
+.pin-note .note-num{font-family:var(--f-hand); font-size:1.5rem; color:#334; opacity:.8}
+.pin-note p{margin:4px 0 0; font-size:1.04rem}
+.pin-note .math{font-family:var(--f-hand); font-size:1.25rem; font-weight:600}
+.closing{margin-top:30px; text-align:center; font-family:var(--f-hand); font-size:clamp(1.4rem,3.4vw,2rem); color:var(--chalk); line-height:1.4; padding:24px 10px}
+.closing .hl{color:var(--cc)}
+/* ---------- footer & author card ---------- */
+footer{
+  text-align:center; padding:18px 20px 44px;
+  font-family:var(--f-chalk); font-size:.88rem;
+  max-width:1080px; margin:0 auto;
+}
+.author-card{
+  position:relative; max-width:680px; margin:0 auto 22px;
+  padding:22px 24px 20px; text-align:left;
+  background:var(--panel); border:1.5px dashed rgba(248,250,252,.32);
+  border-radius:14px 20px 16px 18px;
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+  scroll-margin-top:90px;
+}
+.author-card::before{
+  content:''; position:absolute; top:-9px; left:28px;
+  width:72px; height:18px; background:rgba(253,224,71,.22);
+  transform:rotate(-2deg);
+  border-left:1px dashed rgba(248,250,252,.2);
+  border-right:1px dashed rgba(248,250,252,.2);
+}
+.author-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; margin-bottom:14px; padding-bottom:10px;
+  border-bottom:1.5px dashed rgba(248,250,252,.18);
+}
+.author-kicker{
+  font-family:var(--f-chalk); font-size:.78rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--mint);
+}
+.author-name{
+  font-family:var(--f-display); font-size:clamp(1.25rem,3vw,1.6rem);
+  color:var(--cc); margin-top:2px; line-height:1.25;
+}
+.author-badge{
+  font-family:var(--f-hand); font-size:1.12rem; color:var(--ca);
+  border:1.5px solid rgba(125,211,252,.45); padding:3px 12px;
+  border-radius:8px 12px 9px 11px; background:rgba(125,211,252,.07);
+  transform:rotate(-1deg);
+}
+.author-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:10px 20px;
+  font-family:var(--f-chalk); font-size:.98rem;
+}
+.author-item{display:flex; flex-direction:column; gap:1px}
+.author-item .a-label{
+  font-size:.76rem; letter-spacing:.08em; text-transform:uppercase;
+  color:rgba(248,250,252,.58);
+}
+.author-item .a-val{color:var(--chalk); word-break:break-word}
+.author-item.full{grid-column:1 / -1}
+.author-item a{
+  color:var(--ca); text-decoration:none;
+  border-bottom:1px dashed rgba(125,211,252,.55);
+  transition:color .2s, border-color .2s;
+}
+.author-item a:hover{color:var(--cc); border-bottom-color:var(--cc)}
+.footer-copy{opacity:.58; font-size:.88rem; margin-top:6px}
+@media (max-width:700px){
+  .notes-grid{grid-template-columns:1fr; gap:26px}
+  section{padding:44px 16px}
+  .formula-board{gap:4px 6px; padding:16px 8px}
+  .card{padding:16px}
+  .projector-screen{aspect-ratio:16/10}
+  .topbar-inner{padding:6px 10px}
+  .brand{font-size:.85rem}
+  .navlinks a{font-size:.9rem; padding:4px 9px}
+  .author-card{padding:18px 16px}
+  .author-grid{grid-template-columns:1fr; gap:10px}
+  .video-credit{padding:12px 14px; font-size:.89rem}
+}
+@media (max-width:400px){
+  .brand span.brand-text{display:none}
+  .hero-desc{font-size:1.02rem}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><i class="chalk-stick"></i><span class="brand-text">Persamaan Kuadrat</span></div>
+    <nav class="navlinks" id="navlinks" aria-label="Navigasi materi">
+      <a href="#hero">Pembuka</a>
+      <a href="#tujuan">Tujuan</a>
+      <a href="#video">Video</a>
+      <a href="#materi">Materi</a>
+      <a href="#contoh">Contoh Soal</a>
+      <a href="#latihan">Latihan</a>
+      <a href="#rangkuman">Rangkuman</a>
+    </nav>
+    <div class="tray-erase" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="dust" id="heroDust" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="ribbon">Matematika SMP Kelas 9</span>
+      <h1 class="hero-title">Mengenal Persamaan Kuadrat
+        <span class="title-underline" aria-hidden="true">
+          <svg viewBox="0 0 420 18" preserveAspectRatio="none"><path pathLength="1" d="M4 11 Q 90 3 180 10 T 416 8"/></svg>
+        </span>
+      </h1>
+      <p class="hero-desc">Pengertian dan bentuk umumnya — dibahas di papan tulis interaktif, mulai dari cerita sebidang tanah sampai kamu bisa mengenali <em>a</em>, <em>b</em>, dan <em>c</em> sendiri.</p>
+      <div class="hero-cta">
+        <button class="btn primary" id="ctaStart">Mulai Belajar ↓</button>
+        <a href="#latihan" style="text-decoration:none"><span class="btn ghost">Langsung ke Latihan</span></a>
+      </div>
+      <div class="hero-byline">
+        <span>Disusun oleh <a href="#identitas">Nur Haniyah</a></span>
+        <span class="by-dot" aria-hidden="true">•</span>
+        <span>Pendidikan Matematika · UIN Sumatera Utara</span>
+      </div>
+    </div>
+    <div class="hero-sketch sketch" id="heroSketch">
+      <svg viewBox="0 0 440 270" role="img" aria-label="Sketsa lahan persegi panjang dengan lebar x, panjang x + 3, dan luas 10 meter persegi">
+        <defs>
+          <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#f8fafc" stroke-width="1.6" opacity=".38"/>
+          </pattern>
+        </defs>
+        <!-- ground line -->
+        <path class="draw" pathLength="1" d="M22 232 Q 120 228 220 232 T 420 230" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" style="transition-delay:.9s"/>
+        <!-- rectangle -->
+        <rect class="fade" x="78" y="62" width="230" height="140" fill="url(#hatch)" style="transition-delay:1.1s"/>
+        <rect class="draw" pathLength="1" x="78" y="62" width="230" height="140" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round" rx="3"/>
+        <!-- width label -->
+        <path class="draw" pathLength="1" d="M78 224 L78 236 M78 230 L308 230 M308 224 L308 236" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" style="transition-delay:1s"/>
+        <text class="fade" x="193" y="256" text-anchor="middle" font-size="34" fill="#fde047" style="transition-delay:1.4s">x</text>
+        <!-- length label -->
+        <path class="draw" pathLength="1" d="M330 62 L344 62 M337 62 L337 202 M330 202 L344 202" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" style="transition-delay:1s"/>
+        <text class="fade" x="372" y="140" text-anchor="middle" font-size="34" fill="#fde047" transform="rotate(90 372 140)" style="transition-delay:1.5s">x + 3</text>
+        <!-- area text -->
+        <text class="fade" x="193" y="126" text-anchor="middle" font-size="30" style="transition-delay:1.7s">Luas = 10 m²</text>
+        <text class="fade" x="193" y="160" text-anchor="middle" font-size="22" opacity=".8" style="transition-delay:1.9s">(dalam meter)</text>
+        <!-- arrow doodle -->
+        <path class="draw" pathLength="1" d="M44 44 Q 66 30 84 52 M84 52 l-13 -3 M84 52 l-2 -13" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" style="transition-delay:2s"/>
+        <text class="fade" x="18" y="86" font-size="20" fill="#7dd3fc" style="transition-delay:2.1s">tugas!</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-card">
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <rect class="cap-ico" x="26" y="18" width="84" height="50" fill="url(#hatch)" stroke="#7dd3fc"/>
+        <path class="cap-ico" d="M26 76 L26 84 M26 80 L110 80 M110 76 L110 84 M110 80 L128 80" stroke="#fde047"/>
+        <text x="68" y="80" fill="#fde047" font-family="Caveat" font-size="18" text-anchor="middle">x</text>
+        <text x="140" y="50" fill="#fde047" font-family="Caveat" font-size="18" text-anchor="middle">x+3</text>
+      </svg>
+      <div class="lbl">Hitung luas lahan</div>
+    </div>
+    <div class="icon-card">
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <path class="cap-ico" d="M12 76 H150 M22 10 V80" stroke="#f8fafc"/>
+        <path class="parabola-dash" d="M26 74 Q 78 -18 132 74"/>
+        <circle r="6" fill="#fde047">
+          <animateMotion dur="2.6s" repeatCount="indefinite" path="M26 74 Q 78 -18 132 74" rotate="auto"/>
+        </circle>
+      </svg>
+      <div class="lbl">Lintasan parabola bola kapur</div>
+    </div>
+    <div class="icon-card">
+      <svg viewBox="0 0 160 88" aria-hidden="true">
+        <path class="cap-ico" d="M12 76 H150 M22 10 V80" stroke="#f8fafc"/>
+        <path class="cap-ico" d="M28 68 L62 56 L92 40 L120 30 L142 16" stroke="#86efac"/>
+        <circle cx="120" cy="30" r="4.5" fill="#fde047"/>
+        <path class="cap-ico" d="M120 60 V34 M120 34 l-6 8 M120 34 l6 8" stroke="#86efac"/>
+      </svg>
+      <div class="lbl">Grafik keuntungan usaha</div>
+    </div>
+  </div>
+  <div class="chalk-tray" aria-hidden="true"></div>
+</section>
+<section id="tujuan" class="reveal">
+  <div class="section-head">
+    <span class="kicker">Checklist Papan Tulis</span>
+    <h2>Tujuan Pembelajaran</h2>
+    <div class="chalk-hr"><svg viewBox="0 0 340 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 Q 60 2 120 8 T 240 7 T 337 8"/></svg></div>
+    <p class="lead">Centang setiap target yang sudah kamu kuasai. Klik kotaknya untuk menandai.</p>
+  </div>
+  <div class="goal-top">
+    <span class="sub">Klik satu per satu setelah kamu paham.</span>
+    <span class="goal-progress" id="goalProgress">0 / 4 tercapai</span>
+  </div>
+  <ul class="goal-list" id="goalList">
+    <li class="goal-item" tabindex="0" role="checkbox" aria-checked="false">
+      <svg class="goal-box" viewBox="0 0 38 38" aria-hidden="true"><rect x="5" y="4" width="27" height="27" rx="4" transform="rotate(-3 18 18)"/><path class="check" pathLength="1" d="M10 20 L17 27 L32 8"/></svg>
+      <span class="goal-text"><span class="goal-num">1.</span>Menjelaskan pengertian persamaan kuadrat dengan bahasa sendiri.</span>
+    </li>
+    <li class="goal-item" tabindex="0" role="checkbox" aria-checked="false">
+      <svg class="goal-box" viewBox="0 0 38 38" aria-hidden="true"><rect x="5" y="4" width="27" height="27" rx="4" transform="rotate(2 18 18)"/><path class="check" pathLength="1" d="M10 20 L17 27 L32 8"/></svg>
+      <span class="goal-text"><span class="goal-num">2.</span>Menuliskan bentuk umum persamaan kuadrat dan menentukan nilai <span class="cap-a">a</span>, <span class="cap-b">b</span>, dan <span class="cap-c">c</span>.</span>
+    </li>
+    <li class="goal-item" tabindex="0" role="checkbox" aria-checked="false">
+      <svg class="goal-box" viewBox="0 0 38 38" aria-hidden="true"><rect x="5" y="4" width="27" height="27" rx="4" transform="rotate(-1.5 18 18)"/><path class="check" pathLength="1" d="M10 20 L17 27 L32 8"/></svg>
+      <span class="goal-text"><span class="goal-num">3.</span>Membedakan persamaan kuadrat dari persamaan atau bentuk lain yang bukan persamaan kuadrat.</span>
+    </li>
+    <li class="goal-item" tabindex="0" role="checkbox" aria-checked="false">
+      <svg class="goal-box" viewBox="0 0 38 38" aria-hidden="true"><rect x="5" y="4" width="27" height="27" rx="4" transform="rotate(2.5 18 18)"/><path class="check" pathLength="1" d="M10 20 L17 27 L32 8"/></svg>
+      <span class="goal-text"><span class="goal-num">4.</span>Mengubah persamaan ke bentuk umum persamaan kuadrat, termasuk dari soal cerita.</span>
+    </li>
+  </ul>
+</section>
+
+<section id="video" class="reveal">
+  <div class="section-head" style="text-align:center">
+    <span class="kicker">Layar Proyektor Kelas</span>
+    <h2>Video Pembelajaran</h2>
+  </div>
+  <div class="projector-wrap">
+    <div class="projector">
+      <div class="projector-top" aria-hidden="true"></div>
+      <div class="projector-screen" id="playerScreen">
+        <div class="screen-poster" id="videoPoster" role="button" tabindex="0" aria-label="Putar video pembelajaran">
+          <div class="play-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 3 L21 12 L4 21 Z" fill="#f8fafc"/></svg>
+          </div>
+          <div class="p-title">Tonton Video: Pengertian &amp; Bentuk Umum</div>
+          <div class="p-sub">Tekan tombol putar untuk membuka video di layar proyektor. Setelah menonton, lanjut baca ringkasan materi di bawahnya, ya!</div>
+        </div>
+      </div>
+    </div>
+    <p class="projector-note">Setelah menonton video, baca ringkasan materi di bawah ini dan coba semua lab interaktifnya. Belajar jadi lebih mudah kalau melihat, mendengar, lalu mencoba sendiri!</p>
+    <div class="video-credit" role="note" aria-label="Catatan izin penggunaan video">
+      <div class="vc-icon" aria-hidden="true">!</div>
+      <div>
+        <strong>Catatan &amp; Izin Penggunaan Video:</strong> Video pembelajaran di atas disematkan langsung dari YouTube sebagai media pendukung belajar. Dengan hormat, saya memohon izin kepada pemilik/kreator video untuk menampilkan video ini di laman ini. Apabila pemilik video tidak berkenan atau merasa keberatan, silakan hubungi saya melalui email <a href="mailto:haniyah0305232063@uinsu.ac.id">haniyah0305232063@uinsu.ac.id</a> agar video dapat segera saya hapus.<br>
+        <span class="vc-src">Sumber: <a href="https://www.youtube.com/watch?v=lWjpBTqp9kA" target="_blank" rel="noopener noreferrer">Tonton langsung di YouTube ↗</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="materi">
+  <div class="section-head">
+    <span class="kicker">Materi Inti Interaktif</span>
+    <h2>Empat Modul Belajar</h2>
+    <div class="chalk-hr"><svg viewBox="0 0 340 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 Q 70 3 140 9 T 250 6 T 337 8"/></svg></div>
+    <p class="lead">Semua yang perlu kamu tahu tentang persamaan kuadrat — lengkap dengan lab yang bisa kamu coba sendiri.</p>
+  </div>
+
+  <!-- MODUL 1 -->
+  <div class="module card reveal" id="modul1">
+    <div class="module-head">
+      <span class="module-num">1</span>
+      <h3>Apa Itu Persamaan Kuadrat?</h3>
+    </div>
+    <p class="module-desc">Persamaan kuadrat adalah persamaan dengan <b>satu variabel</b> yang <b>pangkat tertingginya 2</b>, dan selalu punya tanda sama dengan (<b>=</b>). Geser slider di bawah dan lihat sendiri apa yang terjadi pada rumus dan grafiknya!</p>
+
+    <div class="formula-board" aria-live="polite">
+      <span class="term x2" id="termA">
+        <span class="wipe" aria-hidden="true"></span>
+        <span class="ink"><span id="fA">1</span>x²</span>
+      </span>
+      <span class="term x1" id="termB"><span class="ink" id="fB">+ 5x</span></span>
+      <span class="term c0" id="termC"><span class="ink" id="fC">+ 6</span></span>
+      <span class="eq">= 0</span>
+    </div>
+
+    <div class="lab-grid" style="margin-top:18px">
+      <div class="lab-left">
+        <div class="card" style="padding:16px">
+          <div class="legend-row" style="margin-bottom:12px">
+            <span><i class="dot" style="background:var(--ca)"></i> <b class="cap-a">a</b> = koefisien x²</span>
+            <span><i class="dot" style="background:var(--cb)"></i> <b class="cap-b">b</b> = koefisien x</span>
+            <span><i class="dot" style="background:var(--cc)"></i> <b class="cap-c">c</b> = konstanta</span>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span><b class="cap-a">a</b> (koefisien x²)</span><b class="cap-a" id="valA">1</b></div>
+            <input type="range" class="chalk-slider" id="sliderA" min="-3" max="3" step="1" value="1" style="--slider-color:var(--ca)" aria-label="Nilai a">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span><b class="cap-b">b</b> (koefisien x)</span><b class="cap-b" id="valB">5</b></div>
+            <input type="range" class="chalk-slider" id="sliderB" min="-6" max="6" step="1" value="5" style="--slider-color:var(--cb)" aria-label="Nilai b">
+          </div>
+          <div class="slider-row" style="margin-bottom:0">
+            <div class="slider-head"><span><b class="cap-c">c</b> (konstanta)</span><b class="cap-c" id="valC">6</b></div>
+            <input type="range" class="chalk-slider" id="sliderC" min="-8" max="8" step="1" value="6" style="--slider-color:var(--cc)" aria-label="Nilai c">
+          </div>
+        </div>
+        <div class="note-yellow" id="linearNote">
+          <b>Pangkat tertinggi tinggal 1 → Ini Persamaan Linear, bukan Persamaan Kuadrat!</b><br>
+          Karena <span class="cap-a">a</span> = 0, suku x² ikut terhapus (0 · x² = 0). Syarat wajib persamaan kuadrat adalah <b>a ≠ 0</b>. Sementara itu, <span class="cap-b">b</span> dan <span class="cap-c">c</span> <b>boleh</b> bernilai 0 — coba geser sliders-nya!
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <canvas id="graphCanvas" aria-label="Grafik fungsi kuadrat"></canvas>
+        <div class="graph-readout">
+          <span>y = <span id="graphEq">x² + 5x + 6</span></span>
+          <span class="graph-status" id="graphStatus">Grafik: Parabola</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODUL 2 -->
+  <div class="module card reveal" id="modul2">
+    <div class="module-head">
+      <span class="module-num">2</span>
+      <h3>Mengenali a, b, dan c</h3>
+    </div>
+    <p class="module-desc">Pilih salah satu contoh. Kapur akan melingkari koefisien <b class="cap-a">a</b> (biru), <b class="cap-b">b</b> (merah muda), dan konstanta <b class="cap-c">c</b> (kuning).</p>
+    <div class="example-tabs" id="exampleTabs" role="tablist"></div>
+    <div class="eq-stage" id="eqStage" aria-live="polite"></div>
+    <div class="abc-result" id="abcResult"></div>
+    <div class="remember-note">
+      <div class="sticky"><b>Ingat Dua Hal!</b><br>① Tanda <b>+</b> / <b>−</b> selalu ikut pada bilangannya. Contoh: pada −3x, nilai b = −3.<br>② Kalau di depan x² tidak ada angka, itu artinya 1x², jadi <b>a = 1</b>.</div>
+      <div class="sticky" style="background:linear-gradient(160deg,#d7f3fb,#a7dcec); transform:rotate(.8deg)"><b>Kalau suku tidak ditulis?</b><br>Kalau tidak ada suku x (misalnya 2x² − 8 = 0), berarti <b>b = 0</b>.<br>Kalau tidak ada konstanta (misalnya x² − 3x = 0), berarti <b>c = 0</b>.</div>
+    </div>
+  </div>
+  <!-- MODUL 3 -->
+  <div class="module card reveal" id="modul3">
+    <div class="module-head">
+      <span class="module-num">3</span>
+      <h3>Persamaan Kuadrat atau Bukan?</h3>
+    </div>
+    <p class="module-desc">Ketuk kartu untuk membaliknya dan melihat alasannya. Periksa <b>pangkat tertinggi</b> dan pastikan ada <b>tanda sama dengan</b>.</p>
+    <div class="flip-grid">
+      <button class="flip" type="button" aria-label="Kartu 2x + 3 = 0, ketuk untuk melihat jawaban">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="expr">2x + 3 = 0</div>
+            <div class="flip-hint">Ketuk untuk membalik</div>
+          </div>
+          <div class="flip-face flip-back">
+            <svg class="cross" viewBox="0 0 160 100" aria-hidden="true"><line x1="18" y1="14" x2="142" y2="88"/><line x1="142" y1="14" x2="18" y2="88"/></svg>
+            <div class="verdict">Bukan</div>
+            <div class="back-expr">2x + 3 = 0</div>
+            <div class="reason">Pangkat tertinggi x adalah <b>1</b> → ini persamaan linear.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip" type="button" aria-label="Kartu x pangkat 3 minus x sama dengan 0, ketuk untuk melihat jawaban">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="expr">x³ − x = 0</div>
+            <div class="flip-hint">Ketuk untuk membalik</div>
+          </div>
+          <div class="flip-face flip-back">
+            <svg class="cross" viewBox="0 0 160 100" aria-hidden="true"><line x1="18" y1="14" x2="142" y2="88"/><line x1="142" y1="14" x2="18" y2="88"/></svg>
+            <div class="verdict">Bukan</div>
+            <div class="back-expr">x³ − x = 0</div>
+            <div class="reason">Pangkat tertinggi x adalah <b>3</b> → ini persamaan kubik.</div>
+          </div>
+        </div>
+      </button>
+      <button class="flip" type="button" aria-label="Kartu 3x kuadrat plus 2x plus 1, ketuk untuk melihat jawaban">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="expr">3x² + 2x + 1</div>
+            <div class="flip-hint">Ketuk untuk membalik</div>
+          </div>
+          <div class="flip-face flip-back">
+            <svg class="cross" viewBox="0 0 160 100" aria-hidden="true"><line x1="18" y1="14" x2="142" y2="88"/><line x1="142" y1="14" x2="18" y2="88"/></svg>
+            <div class="verdict">Bukan</div>
+            <div class="back-expr">3x² + 2x + 1</div>
+            <div class="reason">Tidak ada tanda sama dengan (=) → ini hanya bentuk aljabar, bukan persamaan.</div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODUL 4 -->
+  <div class="module card reveal" id="modul4">
+    <div class="module-head">
+      <span class="module-num">4</span>
+      <h3>Sekilas tentang Akar-Akar</h3>
+    </div>
+    <p class="module-desc">Akar persamaan adalah nilai x yang membuat persamaan bernilai benar (= 0). Yuk buktikan bahwa <b>x = 2</b> adalah akar dari persamaan berikut dengan cara substitusi!</p>
+    <div class="sim-board" id="simBoard" aria-live="polite">
+      <span>x² − 5x + 6 = 0</span>
+    </div>
+    <div class="sim-actions">
+      <button class="btn mint" id="simBtn">Uji x = 2</button>
+      <button class="btn ghost" id="simReset">Ulangi</button>
+    </div>
+    <div class="stamp" id="simStamp">✔ Benar! x = 2 adalah Akar Persamaan</div>
+    <p class="sub" id="simNote" style="margin-top:12px; display:none">Cara mencari akar-akar persamaan kuadrat akan dibahas di materi berikutnya. Untuk sekarang, cukup pahami bahwa akar adalah nilai x yang membuat persamaan menjadi benar.</p>
+  </div>
+</section>
+<section id="contoh">
+  <div class="section-head reveal">
+    <span class="kicker">Contoh Soal &amp; Pembahasan</span>
+    <h2>Contoh Soal Bertahap</h2>
+    <div class="chalk-hr"><svg viewBox="0 0 340 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 Q 60 2 120 8 T 240 7 T 337 8"/></svg></div>
+  </div>
+
+  <div class="card reveal" style="margin-bottom:22px">
+    <div class="module-head" style="margin-bottom:12px">
+      <span class="module-num">1</span>
+      <h3 style="font-size:1.4rem">Contoh 1 — Mengenali Persamaan Kuadrat</h3>
+    </div>
+    <p class="sub" style="margin-bottom:14px">Klik tiap soal untuk membuka pembahasannya.</p>
+    <div class="accordion" id="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" type="button"><span><span class="cap-b" style="font-family:var(--f-chalk); font-size:1rem">a.</span> 3x² − 5x + 2 = 0</span><span class="chev">▼</span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <span class="verdict-q"><b>Persamaan kuadrat ✔</b></span><br>
+          Pangkat tertinggi variabel x adalah 2 dan ada tanda sama dengan. Nilai: <b class="cap-a">a = 3</b>, <b class="cap-b">b = −5</b> (tanda minus ikut!), <b class="cap-c">c = 2</b>.
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button"><span><span class="cap-b" style="font-family:var(--f-chalk); font-size:1rem">b.</span> 4x − 7 = 0</span><span class="chev">▼</span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <span class="verdict-n"><b>Bukan persamaan kuadrat ✘</b></span><br>
+          Pangkat tertinggi x adalah 1 → ini <b>persamaan linear</b>. Tidak ada suku x².
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button"><span><span class="cap-b" style="font-family:var(--f-chalk); font-size:1rem">c.</span> 2x² + 6x = 0</span><span class="chev">▼</span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <span class="verdict-q"><b>Persamaan kuadrat ✔</b></span><br>
+          Pangkat tertinggi x adalah 2. Bentuk umumnya <span class="cap-a">a = 2</span>, <span class="cap-b">b = 6</span>, <span class="cap-c">c = 0</span> (karena tidak ada konstanta).
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal" id="stepperCard">
+    <div class="module-head" style="margin-bottom:12px">
+      <span class="module-num">2</span>
+      <h3 style="font-size:1.4rem">Contoh 2 — Soal Cerita Lahan Persegi Panjang</h3>
+    </div>
+    <p class="module-desc" style="margin-bottom:14px">Seorang petani punya lahan berbentuk persegi panjang. Panjangnya <b>3 meter lebih dari lebarnya</b>, dan luasnya <b>10 m²</b>. Bagaimana bentuk umum persamaan kuadratnya? Ikuti langkahnya satu per satu!</p>
+
+    <div class="stepper-board" id="stepperBoard">
+      <div class="step-pane active" data-step="0">
+        <svg viewBox="0 0 360 170" style="max-width:340px" role="img" aria-label="Sketsa lahan persegi panjang lebar x dan panjang x plus 3">
+          <rect x="70" y="26" width="180" height="100" fill="url(#hatch)" stroke="#f8fafc" stroke-width="2.6"/>
+          <path d="M70 142 L250 142 M70 136 L70 148 M250 136 L250 148" stroke="#fde047" stroke-width="2.2" fill="none"/>
+          <text x="160" y="164" text-anchor="middle" fill="#fde047" font-family="Caveat" font-size="26">x</text>
+          <path d="M262 26 L276 26 M262 126 L276 126 M269 26 L269 126" stroke="#fde047" stroke-width="2.2" fill="none"/>
+          <text x="296" y="76" text-anchor="middle" fill="#fde047" font-family="Caveat" font-size="26" transform="rotate(90 296 76)">x + 3</text>
+          <text x="160" y="76" text-anchor="middle" fill="#f8fafc" font-family="Caveat" font-size="24">Luas = 10 m²</text>
+        </svg>
+        <span class="small-note">Misalkan lebar lahan = x meter, maka panjangnya = (x + 3) meter.</span>
+      </div>
+      <div class="step-pane" data-step="1">
+        <div class="step-equation">Luas = panjang × lebar</div>
+        <div class="step-equation">x × (x + 3) = 10</div>
+        <span class="small-note">Substitusikan panjang dan lebar ke rumus luas persegi panjang.</span>
+      </div>
+      <div class="step-pane" data-step="2">
+        <div class="step-equation">x(x + 3) = 10</div>
+        <div class="step-equation">x² + 3x = 10</div>
+        <span class="small-note">Jabarkan perkalian: x · x = x² dan x · 3 = 3x.</span>
+      </div>
+      <div class="step-pane" data-step="3">
+        <div class="step-equation" id="moveEq">
+          <span>x² + 3x</span>
+          <span id="tenLand"></span>
+          <span class="eq">=</span>
+          <span id="tenMove" style="color:var(--cc)">10</span>
+          <span id="rhsZero" style="visibility:hidden">0</span>
+        </div>
+        <svg class="arrow-svg" viewBox="0 0 160 44" width="150" height="42" style="display:block;margin:0 auto" aria-hidden="true">
+          <path pathLength="1" d="M140 34 Q 80 2 20 30 M20 30 l14 -6 M20 30 l12 8" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="small-note">Pindahkan 10 ke ruas kiri. Saat melewati tanda sama dengan (=), tandanya berubah: <b class="cap-c">+10 menjadi −10</b>.</span>
+      </div>
+      <div class="step-pane" data-step="4">
+        <div class="step-equation">x² + 3x − 10 = 0</div>
+        <div class="abc-result" style="margin-top:8px">
+          <span class="abc-chip show a">a = 1</span>
+          <span class="abc-chip show b">b = 3</span>
+          <span class="abc-chip show c">c = −10</span>
+        </div>
+        <span class="small-note">Bentuk umum sudah didapat! Karena tidak ada angka di depan x², maka <b class="cap-a">a = 1</b>.</span>
+      </div>
+    </div>
+
+    <div class="step-controls">
+      <button class="btn mint" id="stepNext">Langkah Berikutnya →</button>
+      <button class="btn ghost" id="stepReset">Ulangi</button>
+      <div class="step-dots" id="stepDots" aria-label="Langkah pembahasan"></div>
+    </div>
+  </div>
+</section>
+<section id="latihan">
+  <div class="section-head reveal">
+    <span class="kicker">Papan Uji Mandiri</span>
+    <h2>Latihan Soal Interaktif</h2>
+    <div class="chalk-hr"><svg viewBox="0 0 340 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 Q 70 3 140 9 T 250 6 T 337 8"/></svg></div>
+    <p class="lead">Kerjakan sendiri dulu, baru cek jawaban. Kalau belum yakin, pakai petunjuknya ya!</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card reveal" id="q1" data-q="1">
+    <div class="q-title"><span class="qnum">Soal 1.</span> Klasifikasi — pilih mana yang merupakan <b>persamaan kuadrat</b> (bisa lebih dari satu).</div>
+    <div class="choice-grid" id="q1Choices">
+      <button class="choice-btn" type="button" data-idx="0"><span class="tick"></span>5x² − 2x = 0</button>
+      <button class="choice-btn" type="button" data-idx="1"><span class="tick"></span>3x + 9 = 0</button>
+      <button class="choice-btn" type="button" data-idx="2"><span class="tick"></span>x³ + 2x² − 1 = 0</button>
+      <button class="choice-btn" type="button" data-idx="3"><span class="tick"></span>x² + 6x + 8</button>
+    </div>
+    <div class="q-actions">
+      <button class="btn mint" data-action="check">Cek Jawaban</button>
+      <button class="btn ghost" data-action="hint">Petunjuk</button>
+      <button class="btn ghost" data-action="solution">Lihat Pembahasan</button>
+    </div>
+    <div class="feedback" id="q1Feedback"></div>
+    <div class="hint-text" id="q1Hint">Periksa dua hal: (1) apakah ada tanda sama dengan (=)? (2) apakah pangkat tertinggi variabelnya tepat 2? Ingat, bentuk tanpa "= 0" hanyalah bentuk aljabar.</div>
+    <div class="solution-box" id="q1Solution"><b>Pembahasan:</b>
+- 5x² − 2x = 0 → persamaan kuadrat ✔ (pangkat tertinggi 2, ada tanda =). a = 5, b = −2, c = 0.
+- 3x + 9 = 0 → bukan ✘ (pangkat tertinggi 1, persamaan linear).
+- x³ + 2x² − 1 = 0 → bukan ✘ (pangkat tertinggi 3).
+- x² + 6x + 8 → bukan ✘ (tidak ada tanda sama dengan, hanya bentuk aljabar).</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card reveal" id="q2" data-q="2">
+    <div class="q-title"><span class="qnum">Soal 2.</span> Ubah ke <b>bentuk umum</b> lalu isi nilai a, b, dan c!</div>
+    <div class="subq">
+      <div class="subq-expr">a. &nbsp;2x² = 5x − 3</div>
+      <div class="field-row">
+        <label>Bentuk umum:
+          <select id="q2aForm">
+            <option value="">— pilih —</option>
+            <option value="2x^2 - 5x + 3 = 0">2x² − 5x + 3 = 0</option>
+            <option value="2x^2 + 5x - 3 = 0">2x² + 5x − 3 = 0</option>
+            <option value="2x^2 - 5x - 3 = 0">2x² − 5x − 3 = 0</option>
+          </select>
+        </label>
+      </div>
+      <div class="field-row">
+        <label>a = <input type="number" id="q2aA" inputmode="numeric"></label>
+        <label>b = <input type="number" id="q2aB" inputmode="numeric"></label>
+        <label>c = <input type="number" id="q2aC" inputmode="numeric"></label>
+      </div>
+    </div>
+    <div class="subq">
+      <div class="subq-expr">b. &nbsp;(x + 4)(x − 2) = 7</div>
+      <div class="field-row">
+        <label>Bentuk umum:
+          <select id="q2bForm">
+            <option value="">— pilih —</option>
+            <option value="x^2 + 2x - 15 = 0">x² + 2x − 15 = 0</option>
+            <option value="x^2 + 2x - 1 = 0">x² + 2x − 1 = 0</option>
+            <option value="x^2 + 2x + 15 = 0">x² + 2x + 15 = 0</option>
+          </select>
+        </label>
+      </div>
+      <div class="field-row">
+        <label>a = <input type="number" id="q2bA" inputmode="numeric"></label>
+        <label>b = <input type="number" id="q2bB" inputmode="numeric"></label>
+        <label>c = <input type="number" id="q2bC" inputmode="numeric"></label>
+      </div>
+    </div>
+    <div class="q-actions">
+      <button class="btn mint" data-action="check">Cek Jawaban</button>
+      <button class="btn ghost" data-action="hint">Petunjuk</button>
+      <button class="btn ghost" data-action="solution">Lihat Pembahasan</button>
+    </div>
+    <div class="feedback" id="q2Feedback"></div>
+    <div class="hint-text" id="q2Hint">a. Pindahkan 5x dan −3 ke ruas kiri (tanda berubah saat pindah ruas): 2x² − 5x + 3 = 0.<br>b. Jabarkan dulu (x + 4)(x − 2) = x² + 2x − 8, lalu pindahkan 7 ke ruas kiri.</div>
+    <div class="solution-box" id="q2Solution"><b>Pembahasan:</b>
+a. 2x² = 5x − 3 → 2x² − 5x + 3 = 0, maka a = 2, b = −5, c = 3.
+b. (x + 4)(x − 2) = 7 → x² + 2x − 8 = 7 → x² + 2x − 15 = 0, maka a = 1, b = 2, c = −15.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card reveal" id="q3" data-q="3">
+    <div class="q-title"><span class="qnum">Soal 3.</span> Soal Cerita — Persegi panjang memiliki panjang <b>5 cm lebih dari lebarnya</b> dan luas <b>24 cm²</b>.</div>
+    <p class="sub" style="margin-bottom:8px">Misalkan lebar = x cm. Lengkapi bentuk umum persamaan kuadratnya, lalu isi a, b, dan c.</p>
+    <div class="field-row">
+      <label>Bentuk umum:
+        <select id="q3Form">
+          <option value="">— pilih —</option>
+          <option value="x^2 + 5x - 24 = 0">x² + 5x − 24 = 0</option>
+          <option value="x^2 + 5x + 24 = 0">x² + 5x + 24 = 0</option>
+          <option value="x^2 + 5x = 24">x² + 5x = 24</option>
+        </select>
+      </label>
+    </div>
+    <div class="field-row">
+      <label>a = <input type="number" id="q3A" inputmode="numeric"></label>
+      <label>b = <input type="number" id="q3B" inputmode="numeric"></label>
+      <label>c = <input type="number" id="q3C" inputmode="numeric"></label>
+    </div>
+    <div class="q-actions">
+      <button class="btn mint" data-action="check">Cek Jawaban</button>
+      <button class="btn ghost" data-action="hint">Petunjuk</button>
+      <button class="btn ghost" data-action="solution">Lihat Pembahasan</button>
+    </div>
+    <div class="feedback" id="q3Feedback"></div>
+    <div class="hint-text" id="q3Hint">Lebar = x, panjang = x + 5. Luas = panjang × lebar, jadi x(x + 5) = 24. Jabarkan lalu pindahkan 24 ke ruas kiri.</div>
+    <div class="solution-box" id="q3Solution"><b>Pembahasan:</b>
+x(x + 5) = 24 → x² + 5x = 24 → x² + 5x − 24 = 0. Jadi a = 1, b = 5, c = −24. (Nanti kamu akan menemukan bahwa lebarnya 3 cm dan panjangnya 8 cm!)</div>
+  </div>
+</section>
+<section id="rangkuman">
+  <div class="section-head reveal">
+    <span class="kicker">Catatan Tempel</span>
+    <h2>Rangkuman</h2>
+    <div class="chalk-hr"><svg viewBox="0 0 340 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8 Q 60 2 120 8 T 240 7 T 337 8"/></svg></div>
+  </div>
+  <div class="notes-grid reveal">
+    <div class="pin-note"><span class="pin" aria-hidden="true"></span><span class="note-num">1.</span>
+      <p><b>Persamaan kuadrat</b> adalah persamaan yang pangkat tertinggi variabelnya <b>2</b>.</p>
+    </div>
+    <div class="pin-note"><span class="pin" aria-hidden="true"></span><span class="note-num">2.</span>
+      <p>Bentuk umumnya <span class="math">ax² + bx + c = 0</span> dengan syarat <b>a ≠ 0</b> (a, b, c bilangan real).</p>
+    </div>
+    <div class="pin-note"><span class="pin" aria-hidden="true"></span><span class="note-num">3.</span>
+      <p>Periksa <b>pangkat tertinggi</b> variabel dan pastikan ada <b>tanda sama dengan (=)</b>.</p>
+    </div>
+    <div class="pin-note"><span class="pin" aria-hidden="true"></span><span class="note-num">4.</span>
+      <p>Persamaan lain dapat diubah ke bentuk umum dengan <b>menjabarkan</b> dan <b>memindahkan semua suku ke satu ruas</b>.</p>
+    </div>
+  </div>
+  <p class="closing">Selamat belajar, dan <span class="hl">jangan lupa kerjakan soal latihannya!</span> ✍️</p>
+</section>
+</main>
+<footer>
+  <div class="author-card reveal" id="identitas">
+    <div class="author-head">
+      <div>
+        <div class="author-kicker">Disusun Oleh</div>
+        <div class="author-name">Nur Haniyah</div>
+      </div>
+      <span class="author-badge">NIM: 0305232063</span>
+    </div>
+    <div class="author-grid">
+      <div class="author-item">
+        <span class="a-label">Program Studi</span>
+        <span class="a-val">Pendidikan Matematika</span>
+      </div>
+      <div class="author-item">
+        <span class="a-label">Universitas</span>
+        <span class="a-val">Universitas Islam Negeri Sumatera Utara</span>
+      </div>
+      <div class="author-item full">
+        <span class="a-label">Email</span>
+        <span class="a-val"><a href="mailto:haniyah0305232063@uinsu.ac.id">haniyah0305232063@uinsu.ac.id</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">Papan Tulis Kapur Interaktif · Matematika SMP Kelas 9 · Persamaan Kuadrat</div>
+</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- chalk dust particles ---------- */
+(function initDust(){
+  const box = $('#heroDust');
+  if (!box) return;
+  const n = 26;
+  for (let i = 0; i < n; i++){
+    const p = document.createElement('i');
+    const size = 1.5 + Math.random() * 3;
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = size + 'px';
+    p.style.opacity = 0.25 + Math.random() * 0.4;
+    p.style.animationDuration = (14 + Math.random() * 18) + 's';
+    p.style.animationDelay = (-Math.random() * 26) + 's';
+    p.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
+    box.appendChild(p);
+  }
+})();
+
+/* ---------- chalk spark burst ---------- */
+function burst(x, y, count = 14, colors){
+  colors = colors || ['#86efac', '#f8fafc', '#fde047'];
+  for (let i = 0; i < count; i++){
+    const s = document.createElement('span');
+    s.className = 'spark';
+    const size = 3 + Math.random() * 4;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = (x + (Math.random() * 20 - 10)) + 'px';
+    s.style.top = (y + (Math.random() * 20 - 10)) + 'px';
+    s.style.background = colors[i % colors.length];
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 24 + Math.random() * 50;
+    s.style.setProperty('--tx', Math.cos(ang) * dist + 'px');
+    s.style.setProperty('--ty', Math.sin(ang) * dist - 18 + 'px');
+    s.style.animationDuration = (0.55 + Math.random() * 0.45) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1100);
+  }
+}
+function burstAt(el, count, colors){
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, count, colors);
+}
+
+/* ---------- scroll reveal + drawn triggers ---------- */
+const drawObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      e.target.classList.add(e.target.classList.contains('sketch') ? 'drawn' : 'in');
+      if (e.target.classList.contains('sketch')) e.target.classList.add('in');
+      drawObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.25 });
+$$('.reveal, .sketch').forEach(el => drawObserver.observe(el));
+
+setTimeout(() => {
+  const hero = $('#hero');
+  if (hero) hero.classList.add('drawn');
+  const hs = $('#heroSketch');
+  if (hs) hs.classList.add('drawn');
+}, 200);
+
+/* ---------- CTA ---------- */
+const cta = $('#ctaStart');
+if (cta) cta.addEventListener('click', () => {
+  burstAt(cta, 10);
+  $('#tujuan').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------- active nav link ---------- */
+(function navSpy(){
+  const links = $$('#navlinks a');
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const secs = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        links.forEach(a => a.classList.remove('active'));
+        const a = map.get(e.target.id);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  secs.forEach(s => io.observe(s));
+})();
+
+/* ---------- objectives checklist ---------- */
+(function goals(){
+  const items = $$('#goalList .goal-item');
+  const label = $('#goalProgress');
+  const update = () => {
+    const done = items.filter(i => i.classList.contains('done')).length;
+    label.textContent = done + ' / ' + items.length + ' tercapai';
+  };
+  items.forEach(item => {
+    const toggle = (ev) => {
+      const on = item.classList.toggle('done');
+      item.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (on) burstAt(item.querySelector('.goal-box'), 12, ['#86efac', '#f8fafc']);
+      else burstAt(item, 5, ['#f8fafc']);
+      update();
+      void ev;
+    };
+    item.addEventListener('click', toggle);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(e); }
+    });
+  });
+  update();
+})();
+
+/* ---------- Module 1: graph lab ---------- */
+(function lab1(){
+  const sliderA = $('#sliderA'), sliderB = $('#sliderB'), sliderC = $('#sliderC');
+  const canvas = $('#graphCanvas'), ctx = canvas.getContext('2d');
+  const termA = $('#termA'), note = $('#linearNote');
+  const state = { a: 1, b: 5, c: 6 };
+  let rafId = null, progress = 1, prevA = 1;
+
+  function fmtSigned(v, suffix){
+    if (v === 0) return '+ 0' + suffix;
+    return (v > 0 ? '+ ' : '− ') + Math.abs(v) + suffix;
+  }
+  function renderFormula(){
+    const { a, b, c } = state;
+    $('#fA').textContent = a;
+    $('#fB').textContent = fmtSigned(b, 'x');
+    $('#fC').textContent = fmtSigned(c, '');
+    $('#valA').textContent = a; $('#valB').textContent = b; $('#valC').textContent = c;
+    let eq = '';
+    if (a !== 0) eq += (a === 1 ? 'x²' : a === -1 ? '−x²' : a + 'x²');
+    if (b !== 0){ eq += (eq ? ' ' : '') + fmtSigned(b, 'x'); }
+    else if (eq) eq += ' + 0x';
+    if (c !== 0){ eq += (eq ? ' ' : '') + fmtSigned(c, ''); }
+    else if (eq) eq += ' + 0';
+    $('#graphEq').textContent = eq || '0';
+    const status = $('#graphStatus');
+    if (a === 0){
+      status.textContent = 'Grafik: Garis Lurus (Linear)';
+      status.classList.add('linear');
+    } else {
+      status.textContent = 'Grafik: Parabola';
+      status.classList.remove('linear');
+    }
+  }
+  function resizeCanvas(){
+    const r = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(r.width * dpr));
+    canvas.height = Math.max(1, Math.round(r.height * dpr));
+  }
+  const jitter = (i) => {
+    const v = Math.sin(i * 12.9898) * 43758.5453;
+    return (v - Math.floor(v)) - 0.5;
+  };
+  function drawCurve(prog){
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    const dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const { a, b, c } = state;
+    const xmin = -5, xmax = 5;
+    // sample to find y-range
+    let ymin = -2, ymax = 4;
+    for (let i = 0; i <= 240; i++){
+      const x = xmin + (xmax - xmin) * i / 240;
+      const y = a * x * x + b * x + c;
+      if (!isFinite(y)) continue;
+      ymin = Math.min(ymin, Math.max(-12, y));
+      ymax = Math.max(ymax, Math.min(16, y));
+    }
+    ymin = Math.floor(ymin) - 1; ymax = Math.ceil(ymax) + 1;
+    const pad = 26;
+    const sx = (w - pad * 2) / (xmax - xmin);
+    const sy = (h - pad * 2) / (ymax - ymin);
+    const X = x => pad + (x - xmin) * sx;
+    const Y = y => h - pad - (y - ymin) * sy;
+
+    // grid
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(248,250,252,.08)';
+    ctx.setLineDash([2, 6]);
+    for (let gx = Math.ceil(xmin); gx <= xmax; gx++){
+      ctx.beginPath(); ctx.moveTo(X(gx), pad); ctx.lineTo(X(gx), h - pad); ctx.stroke();
+    }
+    for (let gy = Math.ceil(ymin); gy <= ymax; gy++){
+      ctx.beginPath(); ctx.moveTo(pad, Y(gy)); ctx.lineTo(w - pad, Y(gy)); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // axes
+    ctx.strokeStyle = 'rgba(248,250,252,.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pad, Y(0)); ctx.lineTo(w - pad, Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), pad); ctx.lineTo(X(0), h - pad); ctx.stroke();
+    // arrow heads
+    ctx.beginPath(); ctx.moveTo(w - pad + 7, Y(0)); ctx.lineTo(w - pad, Y(0) - 4); ctx.lineTo(w - pad, Y(0) + 4); ctx.closePath(); ctx.fillStyle = 'rgba(248,250,252,.65)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(X(0), pad - 7); ctx.lineTo(X(0) - 4, pad); ctx.lineTo(X(0) + 4, pad); ctx.closePath(); ctx.fill();
+    ctx.font = 'italic 18px Caveat, cursive';
+    ctx.fillStyle = 'rgba(248,250,252,.75)';
+    ctx.fillText('x', w - pad + 2, Y(0) + 20);
+    ctx.fillText('y', X(0) + 8, pad + 6);
+
+    // curve
+    const color = a === 0 ? '#86efac' : '#7dd3fc';
+    const N = 260;
+    const upto = Math.max(1, Math.round(N * prog));
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = color;
+    ctx.shadowColor = color; ctx.shadowBlur = 9;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    let drawing = false, count = 0;
+    for (let i = 0; i <= upto; i++){
+      const x = xmin + (xmax - xmin) * i / N;
+      const y = a * x * x + b * x + c;
+      if (y < ymin - 4 || y > ymax + 4){ drawing = false; continue; }
+      const px = X(x) + jitter(i) * 1.4;
+      const py = Y(y) + jitter(i + 7) * 1.4;
+      if (!drawing){ ctx.moveTo(px, py); drawing = true; }
+      else ctx.lineTo(px, py);
+      count++;
+    }
+    ctx.stroke();
+    // chalk dust overlay pass
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = '#f8fafc';
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  function animateGraph(){
+    if (rafId) cancelAnimationFrame(rafId);
+    const start = performance.now();
+    const dur = 420;
+    progress = 0;
+    const tick = (t) => {
+      progress = Math.min(1, (t - start) / dur);
+      drawCurve(progress);
+      if (progress < 1) rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+  function onChange(){
+    state.a = +sliderA.value;
+    state.b = +sliderB.value;
+    state.c = +sliderC.value;
+    renderFormula();
+    // special a = 0 eraser animation
+    if (state.a === 0 && prevA !== 0){
+      termA.classList.add('erasing');
+      setTimeout(() => {
+        termA.classList.add('erased');
+        termA.classList.remove('erasing');
+        note.classList.add('show');
+      }, 650);
+    } else if (state.a !== 0){
+      termA.classList.remove('erasing', 'erased');
+      note.classList.remove('show');
+    }
+    prevA = state.a;
+    animateGraph();
+  }
+  [sliderA, sliderB, sliderC].forEach(s => s.addEventListener('input', onChange));
+  window.addEventListener('resize', () => { resizeCanvas(); drawCurve(progress); });
+  resizeCanvas();
+  renderFormula();
+  drawCurve(1);
+  // redraw once fonts/layout settle
+  setTimeout(() => { resizeCanvas(); drawCurve(1); }, 300);
+})();
+
+/* ---------- Module 2: highlight a, b, c ---------- */
+(function lab2(){
+  const examples = [
+    { id: 'x2+5x+6', tokens: [{ t: 'x²', mark: 'a' }, { t: ' + ' }, { t: '5x', mark: 'b' }, { t: ' + ' }, { t: '6', mark: 'c' }, { t: ' = 0' }],
+      abc: { a: '1', b: '5', c: '6' }, note: 'x² sama artinya dengan 1x², jadi a = 1.' },
+    { id: '2x2-8', tokens: [{ t: '2x²', mark: 'a' }, { t: ' − ' }, { t: '8', mark: 'c' }, { t: ' = 0' }],
+      abc: { a: '2', b: '0', c: '−8' }, note: 'Tidak ada suku x → b = 0.' },
+    { id: 'x2-3x', tokens: [{ t: 'x²', mark: 'a' }, { t: ' − ' }, { t: '3x', mark: 'b' }, { t: ' = 0' }],
+      abc: { a: '1', b: '−3', c: '0' }, note: 'Tidak ada konstanta → c = 0. Tanda minus ikut pada 3, jadi b = −3.' },
+    { id: '-x2+4x-1', tokens: [{ t: '−x²', mark: 'a' }, { t: ' + ' }, { t: '4x', mark: 'b' }, { t: ' − ' }, { t: '1', mark: 'c' }, { t: ' = 0' }],
+      abc: { a: '−1', b: '4', c: '−1' }, note: '−x² berarti −1x², jadi a = −1.' }
+  ];
+  const tabs = $('#exampleTabs'), stage = $('#eqStage'), result = $('#abcResult');
+  let active = 0, timers = [];
+
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+  function ringSvg(){
+    return '<svg class="ring" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">' +
+      '<ellipse cx="50" cy="30" rx="47" ry="25" pathLength="1" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  function render(i){
+    active = i;
+    clearTimers();
+    $$('.tab-btn', tabs).forEach((b, k) => b.classList.toggle('active', k === i));
+    const ex = examples[i];
+    stage.innerHTML = '';
+    const marks = [];
+    ex.tokens.forEach(tok => {
+      const span = document.createElement('span');
+      span.className = 'part' + (tok.mark ? ' mark-' + tok.mark : '');
+      span.innerHTML = (tok.mark ? ringSvg() : '') + '<span>' + tok.t + '</span>';
+      if (tok.mark) marks.push(span);
+      stage.appendChild(span);
+    });
+    result.innerHTML = '';
+    const chips = [['a', ex.abc.a], ['b', ex.abc.b], ['c', ex.abc.c]];
+    chips.forEach(([k, v]) => {
+      const chip = document.createElement('span');
+      chip.className = 'abc-chip ' + k;
+      chip.textContent = k + ' = ' + v;
+      result.appendChild(chip);
+    });
+    const noteEl = document.createElement('span');
+    noteEl.className = 'sub';
+    noteEl.style.cssText = 'flex-basis:100%; text-align:center; margin-top:4px; font-family:var(--f-chalk)';
+    noteEl.textContent = ex.note;
+    result.appendChild(noteEl);
+
+    marks.forEach((m, k) => {
+      timers.push(setTimeout(() => m.classList.add('hl'), 180 + k * 230));
+    });
+    timers.push(setTimeout(() => {
+      $$('.abc-chip', result).forEach((c, k) => {
+        timers.push(setTimeout(() => c.classList.add('show'), k * 180));
+      });
+      noteEl.style.opacity = 0;
+      noteEl.style.transition = 'opacity .5s';
+      timers.push(setTimeout(() => { noteEl.style.opacity = 1; }, 600));
+    }, 900));
+  }
+  examples.forEach((ex, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab-btn';
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.textContent = ex.tokens.map(t => t.t).join('');
+    b.addEventListener('click', () => render(i));
+    tabs.appendChild(b);
+  });
+  render(0);
+})();
+
+/* ---------- Module 3: flip cards ---------- */
+$$('.flip').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+    if (card.classList.contains('flipped')) burstAt(card, 8, ['#fca5a5', '#f8fafc']);
+  });
+});
+
+/* ---------- Module 4: substitution simulator ---------- */
+(function sim(){
+  const board = $('#simBoard'), btn = $('#simBtn'), reset = $('#simReset');
+  const stamp = $('#simStamp'), note = $('#simNote');
+  let timers = [], running = false;
+  const stages = [
+    '<span>x² − 5x + 6 = 0</span>',
+    '<span><span class="new-x">2</span>² − 5(<span class="new-x">2</span>) + 6 = 0</span><span class="sim-sub">Ganti setiap x dengan 2</span>',
+    '<span>4 − 10 + 6 = 0</span><span class="sim-sub">Hitung: 2² = 4, dan 5 × 2 = 10</span>',
+    '<span>4 − 10 + 6 = <span class="cap-m" style="font-family:var(--f-hand)">0</span></span><span class="sim-sub">4 − 10 = −6, lalu −6 + 6 = 0 ✔</span>'
+  ];
+  function clear(){ timers.forEach(clearTimeout); timers = []; }
+  function resetAll(){
+    clear(); running = false;
+    board.innerHTML = stages[0];
+    stamp.classList.remove('show');
+    note.style.display = 'none';
+    btn.disabled = false;
+  }
+  btn.addEventListener('click', () => {
+    if (running) return;
+    running = true; btn.disabled = true;
+    clear(); stamp.classList.remove('show'); note.style.display = 'none';
+    board.innerHTML = stages[0];
+    timers.push(setTimeout(() => { board.innerHTML = stages[1]; burstAt(board, 6, ['#fde047', '#f8fafc']); }, 450));
+    timers.push(setTimeout(() => { board.innerHTML = stages[2]; }, 1500));
+    timers.push(setTimeout(() => { board.innerHTML = stages[3]; }, 2400));
+    timers.push(setTimeout(() => {
+      stamp.classList.add('show');
+      note.style.display = 'block';
+      burstAt(stamp, 20, ['#86efac', '#f8fafc', '#fde047']);
+      running = false; btn.disabled = false;
+    }, 3100));
+  });
+  reset.addEventListener('click', resetAll);
+})();
+
+/* ---------- video projector ---------- */
+(function video(){
+  const poster = $('#videoPoster');
+  const VIDEO_ID = 'lWjpBTqp9kA';
+  function play(){
+    const screen = $('#playerScreen');
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0';
+    iframe.title = 'Video pembelajaran: Pengertian dan Bentuk Umum Persamaan Kuadrat';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    screen.innerHTML = '';
+    screen.appendChild(iframe);
+  }
+  poster.addEventListener('click', play);
+  poster.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play(); }
+  });
+})();
+
+/* ---------- accordion ---------- */
+$$('.acc-item').forEach(item => {
+  const btn = item.querySelector('.acc-btn');
+  const body = item.querySelector('.acc-body');
+  btn.addEventListener('click', () => {
+    const open = item.classList.toggle('open');
+    if (open){
+      body.style.maxHeight = body.scrollHeight + 'px';
+    } else {
+      body.style.maxHeight = '0px';
+    }
+  });
+});
+
+/* ---------- stepper (Contoh 2) ---------- */
+(function stepper(){
+  const panes = $$('#stepperBoard .step-pane');
+  const next = $('#stepNext'), reset = $('#stepReset'), dotsBox = $('#stepDots');
+  let current = 0;
+
+  panes.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Langkah ' + (i + 1));
+    d.addEventListener('click', () => show(i));
+    dotsBox.appendChild(d);
+  });
+  const dots = $$('button', dotsBox);
+
+  function resetMove(){
+    const pane = panes[3];
+    const ten = $('#tenMove', pane), land = $('#tenLand', pane), zero = $('#rhsZero', pane);
+    if (!ten || !land) return;
+    ten.style.transition = 'none';
+    ten.style.transform = 'translateX(0)';
+    ten.style.visibility = 'visible';
+    land.innerHTML = '';
+    if (zero) zero.style.visibility = 'hidden';
+    const arrow = pane.querySelector('.arrow-svg path');
+    if (arrow){ arrow.style.animation = 'none'; void arrow.getBoundingClientRect(); arrow.style.animation = ''; }
+  }
+  function animateMove(){
+    resetMove();
+    const pane = panes[3];
+    const ten = $('#tenMove', pane), land = $('#tenLand', pane), zero = $('#rhsZero', pane);
+    setTimeout(() => {
+      if (!ten || !land) return;
+      const r1 = ten.getBoundingClientRect();
+      const r0 = land.getBoundingClientRect();
+      const dx = r0.left - r1.left - 4;
+      ten.style.transition = 'transform .85s cubic-bezier(.4,.1,.3,1)';
+      ten.style.transform = 'translateX(' + dx + 'px)';
+      setTimeout(() => {
+        ten.style.visibility = 'hidden';
+        land.innerHTML = '<span style="color:#fde047; font-family:var(--f-hand)">−10</span>';
+        if (zero) zero.style.visibility = 'visible';
+      }, 880);
+    }, 550);
+  }
+  function show(i){
+    current = Math.max(0, Math.min(panes.length - 1, i));
+    panes.forEach((p, k) => p.classList.toggle('active', k === current));
+    dots.forEach((d, k) => {
+      d.classList.toggle('active', k === current);
+      d.classList.toggle('done', k < current);
+    });
+    if (current === 3) animateMove(); else resetMove();
+    next.disabled = current === panes.length - 1;
+    next.textContent = current === panes.length - 1 ? 'Selesai ✔' : 'Langkah Berikutnya →';
+    if (current > 0) burstAt(panes[current], 5, ['#fde047', '#f8fafc']);
+  }
+  next.addEventListener('click', () => { if (current < panes.length - 1) show(current + 1); });
+  reset.addEventListener('click', () => { show(0); });
+  show(0);
+})();
+
+/* ---------- exercises ---------- */
+function setFeedback(el, text, ok){
+  el.textContent = text;
+  el.className = 'feedback ' + (ok ? 'ok' : 'no');
+}
+function wireToggles(qcard){
+  const fb = $('.feedback', qcard);
+  const hint = $('.hint-text', qcard);
+  const sol = $('.solution-box', qcard);
+  $$('[data-action]', qcard).forEach(btn => {
+    const act = btn.dataset.action;
+    if (act === 'hint') btn.addEventListener('click', () => { hint.classList.toggle('show'); });
+    if (act === 'solution') btn.addEventListener('click', () => { sol.classList.toggle('show'); });
+  });
+  return { fb, hint, sol };
+}
+function numVal(id){
+  const el = document.getElementById(id);
+  const raw = (el.value || '').trim();
+  if (raw === '' || raw === '-' || raw === '−') return { el, val: NaN };
+  const v = Number(raw.replace('−', '-'));
+  return { el, val: Number.isFinite(v) ? v : NaN };
+}
+function markNum(id, expected){
+  const { el, val } = numVal(id);
+  const ok = val === expected;
+  el.classList.toggle('ok', ok);
+  el.classList.toggle('no', !ok && !Number.isNaN(val));
+  return ok;
+}
+function markSelect(id, expected){
+  const el = document.getElementById(id);
+  const ok = el.value === expected;
+  el.style.borderColor = ok ? 'var(--mint)' : (el.value ? 'var(--red)' : '');
+  return ok;
+}
+
+/* Q1 */
+(function q1(){
+  const card = $('#q1');
+  const { fb } = wireToggles(card);
+  const btns = $$('.choice-btn', card);
+  btns.forEach(b => b.addEventListener('click', () => {
+    b.classList.remove('correct', 'wrong');
+    b.classList.toggle('selected');
+  }));
+  $('[data-action="check"]', card).addEventListener('click', (e) => {
+    const selected = btns.filter(b => b.classList.contains('selected')).map(b => +b.dataset.idx);
+    const ok = selected.length === 1 && selected[0] === 0;
+    btns.forEach((b, i) => {
+      b.classList.remove('correct', 'wrong');
+      const sel = b.classList.contains('selected');
+      if (i === 0) b.classList.add('correct');
+      else if (sel) b.classList.add('wrong');
+    });
+    if (ok){
+      setFeedback(fb, 'Tepat sekali! Hanya 5x² − 2x = 0 yang merupakan persamaan kuadrat. 🎉', true);
+      burstAt(fb, 18);
+    } else if (selected.length === 0){
+      setFeedback(fb, 'Pilih dulu minimal satu jawaban, ya.', false);
+    } else {
+      setFeedback(fb, 'Belum tepat. Perhatikan lagi tanda sama dengan dan pangkat tertingginya.', false);
+    }
+    void e;
+  });
+})();
+
+/* Q2 */
+(function q2(){
+  const card = $('#q2');
+  const { fb } = wireToggles(card);
+  $('[data-action="check"]', card).addEventListener('click', () => {
+    const fa = markSelect('q2aForm', '2x^2 - 5x + 3 = 0');
+    const aa = markNum('q2aA', 2), ab = markNum('q2aB', -5), ac = markNum('q2aC', 3);
+    const fbb = markSelect('q2bForm', 'x^2 + 2x - 15 = 0');
+    const ba = markNum('q2bA', 1), bb = markNum('q2bB', 2), bc = markNum('q2bC', -15);
+    const all = fa && aa && ab && ac && fbb && ba && bb && bc;
+    if (all){
+      setFeedback(fb, 'Mantap! Kedua soal sudah benar semua. 🎉', true);
+      burstAt(fb, 18);
+    } else {
+      setFeedback(fb, 'Masih ada yang belum tepat. Cek bagian yang ditandai merah, atau buka pembahasannya.', false);
+    }
+  });
+})();
+
+/* Q3 */
+(function q3(){
+  const card = $('#q3');
+  const { fb } = wireToggles(card);
+  $('[data-action="check"]', card).addEventListener('click', () => {
+    const f = markSelect('q3Form', 'x^2 + 5x - 24 = 0');
+    const a = markNum('q3A', 1), b = markNum('q3B', 5), c = markNum('q3C', -24);
+    if (f && a && b && c){
+      setFeedback(fb, 'Benar semua! Lebar 3 cm dan panjang 8 cm, luasnya memang 24 cm². 🎉', true);
+      burstAt(fb, 18);
+    } else {
+      setFeedback(fb, 'Belum tepat. Ingat: panjang = x + 5, lalu pindahkan 24 ke ruas kiri.', false);
+    }
+  });
+})();
+</script>
+</body>
+</html>
